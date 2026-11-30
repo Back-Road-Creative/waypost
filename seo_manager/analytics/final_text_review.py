@@ -109,6 +109,7 @@ _TAILTE_COUNTIES = (
     "8b422a75fcac8e21f1eef2fe2480b925e7bed06e9aeed3e5daa73cfec45df881",  # pragma: allowlist secret
 )
 _TAILTE_MIN_MARGIN_M = 250.0
+_TAILTE_COUNTRY = "Ireland"
 # A county's own polygon ends at the shore, so the full-boundary basis counts
 # the sea as a crossing. The other-counties basis tests the reach against every
 # other county instead. The map has no Northern Ireland polygon, so a claim
@@ -546,11 +547,16 @@ def _bounded_proof(
         if (
             recorded_on.year > 2026
             or basis not in (_TAILTE_FULL_BASIS, _TAILTE_NEIGHBOUR_BASIS)
-            or (basis == _TAILTE_NEIGHBOUR_BASIS and _TAILTE_BORDER.search(region))
+            or (
+                basis == _TAILTE_NEIGHBOUR_BASIS and _TAILTE_BORDER.search(proof_region)
+            )
             or raw.get("country") != "IE"
             or not math.isfinite(margin)
             or margin < _TAILTE_MIN_MARGIN_M
-            or proof_region != region
+            # Inside a Tailte county is inside Ireland, so the county's proof
+            # also backs the country a title names after it ("County Cork,
+            # Ireland").
+            or region not in (proof_region, _TAILTE_COUNTRY)
         ):
             return False
         return _bounded_uncertainty(raw, gaps)

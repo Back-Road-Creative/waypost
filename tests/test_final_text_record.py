@@ -828,3 +828,31 @@ def test_weakened_tailte_other_counties_proof_is_refused(change):
         recording_date=proof["recording_date"],
         gaps=((410.0, 427.0),),
     )
+
+
+@pytest.mark.parametrize("basis", [None, NEIGHBOUR_BASIS])
+def test_tailte_county_proof_also_backs_its_country(basis):
+    # "County Cork, Ireland": the title's country is its own region item that
+    # carries the county's proof. Inside a Tailte county is inside Ireland.
+    proof = _tailte_proof(**({"basis": basis} if basis else {}))
+    assert _validate_bounded_proof(
+        proof, region="Ireland", recording_date=IE_DATE, gaps=((410.0, 427.0),)
+    )
+
+
+@pytest.mark.parametrize("region", ["County Donegal", "County Louth"])
+def test_border_county_neighbour_proof_does_not_back_ireland(region):
+    # Naming the country must not skip the Northern Ireland border check.
+    proof = _tailte_proof(basis=NEIGHBOUR_BASIS, region=region)
+    assert not _validate_bounded_proof(
+        proof, region="Ireland", recording_date=IE_DATE, gaps=((410.0, 427.0),)
+    )
+
+
+@pytest.mark.parametrize(
+    "region", ["Northern Ireland", "United Kingdom", "County Kerry"]
+)
+def test_tailte_county_proof_backs_no_other_region(region):
+    assert not _validate_bounded_proof(
+        _tailte_proof(), region=region, recording_date=IE_DATE, gaps=((410.0, 427.0),)
+    )

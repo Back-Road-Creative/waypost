@@ -10,6 +10,10 @@ tagged is listed under Unreleased.
 
 ## [Unreleased]
 
+### Fixed
+
+- The final-text review accepts an Irish county's Tailte proof for the country a title names after it ("County Cork, Ireland"); the Northern Ireland border check still reads the proof's own county.
+
 ### Changed
 
 - `SEOEventStore.upsert_events` saves a batch of events with one rewrite and one index
