@@ -29,7 +29,8 @@ def test_limits():
         ("Sheep's Head", "SheepsHead"),
         ("Côte d'Ivoire", "CoteDIvoire"),
         ("united states", "UnitedStates"),
-        ("2nd Street", "ndStreet"),
+        ("2nd Street", "2ndStreet"),
+        ("1990 road", "1990Road"),
         ("123", ""),
         ("", ""),
         (None, ""),
@@ -163,3 +164,8 @@ def test_deterministic():
     assert pick_hashtags("instagram", **DONEGAL) == pick_hashtags(
         "instagram", **DONEGAL
     )
+
+
+def test_all_digit_tag_is_dropped():
+    assert pick_hashtags("instagram", area="1990", country="Ireland") == ["#Ireland"]
+    assert youtube_tags(area="1990", country="Ireland") == ["Ireland"]

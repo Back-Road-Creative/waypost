@@ -39,15 +39,16 @@ def normalise_tag(text: str | None) -> str:
     """CamelCase body of a tag, no ``#``: ``"Sheep's Head"`` -> ``"SheepsHead"``.
 
     Accents and punctuation go, words run together with their first letter
-    raised, leading digits drop, and it is cut to 40 characters. "" when
-    nothing usable is left.
+    raised, digits kept (``2ndStreet``), and it is cut to 40 characters. "" when
+    nothing usable is left or the tag is all digits (it would not link).
     """
     if not text:
         return ""
     plain = _plain(str(text)).replace("'s", "s").replace("\u2019s", "s")
     words = re.findall(r"[A-Za-z0-9]+", plain.encode("ascii", "ignore").decode())
-    core = "".join(w[0].upper() + w[1:] for w in words).lstrip("0123456789")
-    return core[:TAG_MAX_CHARS]
+    core = "".join(w[0].upper() + w[1:] for w in words)
+    core = core[:TAG_MAX_CHARS]
+    return "" if core.isdigit() else core
 
 
 def _regions(region: str | Iterable[str] | None) -> list[str]:

@@ -24,8 +24,8 @@ space (it is quoted). `youtube_tags_length` applies that rule.
 - `youtube_tags` returns plain tags (no `#`) in the Instagram order, keeping
   spaces in place names, topics last; a tag that no longer fits is skipped.
 
-Tags are CamelCase: accents and punctuation dropped, no spaces, no leading
-digits, at most 40 characters; duplicates drop case-insensitively. Pass the
+Tags are CamelCase: accents and punctuation dropped, no spaces, digits
+kept (`#2ndStreet`) but an all-digit tag dropped (it does not link), at most 40 characters; duplicates drop case-insensitively. Pass the
 region as the viewer reads it (`County Donegal`); `region` may be a list.
 
 ```python
