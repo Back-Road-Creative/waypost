@@ -320,6 +320,7 @@ configured" and the code says which variable or option to set:
 - **Thumbnail Test & Compare companion**: [docs/thumbnail-test-and-compare.md](docs/thumbnail-test-and-compare.md)
 - **YouTube Analytics setup**: [docs/YOUTUBE_ANALYTICS_SETUP.md](docs/YOUTUBE_ANALYTICS_SETUP.md)
 - **Meta earnings probe**: [docs/meta-earnings-probe.md](docs/meta-earnings-probe.md)
+- **Social hashtags per platform**: [docs/social-tags.md](docs/social-tags.md)
 
 ## Testing
 
